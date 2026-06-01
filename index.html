@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RadioBoost Meshtastic Flasher - Umbral RX Extremo Compatible</title>
+  <meta name="description" content="Portal de flasheo web en 1 clic para firmware modificado de Meshtastic. Consigue hasta +3 dBm de sensibilidad de recepción (LNA Boost y Parche Semtech 0x8B5) de forma 100% compatible.">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Cabecera Premium -->
+  <header>
+    <h1><span class="gradient-text">RadioBoost</span> Meshtastic Edition</h1>
+    <p>Desbloquea la máxima ganancia física de tu chip LoRa Semtech SX1262. Firmware modificado súper sensible en 1 clic, manteniendo compatibilidad total del 100% con la red pública LONG_FAST.</p>
+  </header>
+
+  <main>
+    <!-- SECCIÓN INFORMATIVA: ¿Qué es RadioBoost y qué consigue? -->
+    <section class="info-section" aria-labelledby="info-title">
+      <h2 id="info-title" class="section-title">
+        <span class="section-number">i</span>
+        ¿Qué es RadioBoost y qué vas a conseguir?
+      </h2>
+      <p style="color: var(--text-muted); font-size: 1.05rem;">
+        RadioBoost no es un firmware que cambie las frecuencias o la modulación de Meshtastic (lo que te aislaría de tu comunidad). Es una <strong>optimización física a bajo nivel</strong> aplicada directamente sobre el transceptor de radio <strong>Semtech SX1262</strong>.
+      </p>
+
+      <div class="info-grid">
+        <!-- Tarjeta 1: ¿Qué hacemos? -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <span class="info-icon">🛠️</span>
+            <h3>¿Qué le hacemos al hardware?</h3>
+          </div>
+          <ul>
+            <li><strong>LNA Boosted Gain (Ganancia LNA Amplificada):</strong> Forzamos por registros de hardware que el Amplificador de Bajo Ruido (LNA) interno del receptor opere a su corriente de polarización máxima, aumentando el "oído" de la radio de forma continua.</li>
+            <li><strong>Parche Semtech 0x8B5 Dinámico y Persistente:</strong> Escribimos dinámicamente el parche de calibración de silicio de Semtech cada vez que el canal LoRa se calibra o reconfigura, blindando el nodo contra pérdidas silenciosas de sensibilidad en la malla activa.</li>
+          </ul>
+        </div>
+
+        <!-- Tarjeta 2: ¿Qué se va a conseguir? -->
+        <div class="info-card">
+          <div class="info-card-header">
+            <span class="info-icon">📡</span>
+            <h3>¿Qué vas a conseguir?</h3>
+          </div>
+          <ul>
+            <li><strong>Escucha Extrema (+1.5 a +3 dBm):</strong> Tu nodo será capaz de capturar y decodificar con éxito paquetes con tramas sumamente débiles que viajan por el aire y que el firmware estándar ignoraría debido al ruido ambiental.</li>
+            <li><strong>Mayor Densidad de Malla:</strong> Mapearás de forma 100% automática nodos que están ubicados a distancias mucho mayores de tu casa u oficina, expandiendo significativamente tu tabla de nodos activos.</li>
+            <li><strong>Compatibilidad del 100%:</strong> Sigues operando en el canal público y oficial <code>LONG_FAST</code>. Tu nodo transmite y recibe datos normalmente con el resto de la red local.</li>
+          </ul>
+          <span class="info-badge-sens">Sensibilidad RX Desbloqueada al Límite</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: Selección de Placa -->
+    <section aria-labelledby="sec1-title">
+      <h2 id="sec1-title" class="section-title">
+        <span class="section-number">1</span>
+        Selecciona tu Nodo de Meshtastic
+      </h2>
+      
+      <div class="devices-grid" id="devices-container">
+        
+        <!-- Heltec V3 -->
+        <div class="device-card" id="device-heltec-v3" data-chip="esp32s3" data-name="heltec-v3" data-type="serial" tabindex="0">
+          <div class="device-icon">📡</div>
+          <div class="device-name">Heltec LoRa 32 V3</div>
+          <span class="device-chip">ESP32-S3 | SX1262</span>
+          <p class="device-desc">El nodo de escritorio favorito. Flasheo directo serie a través del navegador web en 1 clic.</p>
+        </div>
+
+        <!-- Heltec V4 -->
+        <div class="device-card" id="device-heltec-v4" data-chip="esp32s3" data-name="heltec-v4" data-type="serial" tabindex="0">
+          <div class="device-icon">⚡</div>
+          <div class="device-name">Heltec LoRa 32 V4</div>
+          <span class="device-chip">ESP32-S3 | SX1262</span>
+          <p class="device-desc">Nueva generación de Heltec con mayor potencia TX y PSRAM. Flasheo directo serie.</p>
+        </div>
+
+        <!-- Seeed Wio Tracker L1 -->
+        <div class="device-card" id="device-wio-l1" data-chip="nrf52840" data-name="seeed_wio_tracker_L1" data-type="dfu" tabindex="0">
+          <div class="device-icon">🎯</div>
+          <div class="device-name">Seeed Wio Tracker L1</div>
+          <span class="device-chip">nRF52840 | SX1262</span>
+          <p class="device-desc">Nodo rastreador GNSS e industrial. Flasheo rápido mediante arrastrar y soltar archivo UF2.</p>
+        </div>
+
+        <!-- XIAO nRF52840 + SX1262 -->
+        <div class="device-card" id="device-xiao-nrf" data-chip="nrf52840" data-name="xiao-ble" data-type="dfu" tabindex="0">
+          <div class="device-icon">🔋</div>
+          <div class="device-name">Seeed XIAO nRF52 + SX1262</div>
+          <span class="device-chip">nRF52840 | SX1262</span>
+          <p class="device-desc">El favorito para proyectos DIY miniatura y bajo consumo en repetidores y rastreadores portátiles.</p>
+        </div>
+
+        <!-- LilyGO T-Echo -->
+        <div class="device-card" id="device-t-echo" data-chip="nrf52840" data-name="t-echo" data-type="dfu" tabindex="0">
+          <div class="device-icon">📟</div>
+          <div class="device-name">LilyGO T-Echo</div>
+          <span class="device-chip">nRF52840 | SX1262</span>
+          <p class="device-desc">Nodo premium de bolsillo con pantalla e-paper y batería. Flasheo rápido UF2.</p>
+        </div>
+
+        <!-- LilyGO T-Beam (SX1262) -->
+        <div class="device-card" id="device-t-beam" data-chip="esp32" data-name="t-beam-v1.1-sx1262" data-type="serial" tabindex="0">
+          <div class="device-icon">🚗</div>
+          <div class="device-name">LilyGO T-Beam (SX1262)</div>
+          <span class="device-chip">ESP32 | SX1262</span>
+          <p class="device-desc">El clásico e histórico repetidor portátil con GPS y soporte 18650. Flasheo directo serie.</p>
+        </div>
+
+        <!-- Heltec T114 -->
+        <div class="device-card" id="device-t114" data-chip="nrf52840" data-name="t114" data-type="dfu" tabindex="0">
+          <div class="device-icon">🌿</div>
+          <div class="device-name">Heltec Mesh Node T114</div>
+          <span class="device-chip">nRF52840 | SX1262</span>
+          <p class="device-desc">El nuevo repetidor solar económico de Heltec con bajo consumo de batería. Flasheo UF2.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: Panel de Acción Dinámico -->
+    <section aria-labelledby="sec2-title">
+      <h2 id="sec2-title" class="section-title">
+        <span class="section-number">2</span>
+        Panel de Instalación RadioBoost
+      </h2>
+
+      <div class="action-panel" id="action-panel">
+        
+        <!-- Estado inicial cuando no hay nada seleccionado -->
+        <div id="panel-idle-message" style="text-align: center; padding: 2rem 0; color: var(--text-muted);">
+          <p style="font-size: 1.1rem;">Selecciona una placa del catálogo de arriba para desbloquear las opciones de instalación.</p>
+        </div>
+
+        <!-- Interfaz para Placas Serial (ESP32 / ESP32-S3) -->
+        <div id="panel-serial-flasher" style="display: none;">
+          <div class="action-header">
+            <div>
+              <h3 style="font-size: 1.3rem; margin-bottom: 0.25rem;" id="serial-device-title">Heltec LoRa 32 V3</h3>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">Flasheo serial directo por USB Web Serial</p>
+            </div>
+            <div class="action-status">
+              <span class="status-dot" id="serial-status-dot"></span>
+              <span id="serial-status-text">Listo para conectar</span>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary" id="btn-connect-flash">
+              🔌 Conectar y Flashear RadioBoost
+            </button>
+            <button class="btn btn-secondary" id="btn-clear-terminal" style="display: none;">
+              🧹 Limpiar Consola
+            </button>
+          </div>
+
+          <!-- Ventana de Consola de Terminal -->
+          <div class="terminal-window" id="serial-terminal-container" style="display: none;">
+            <div class="terminal-header">
+              <div class="terminal-buttons">
+                <span class="terminal-btn red"></span>
+                <span class="terminal-btn yellow"></span>
+                <span class="terminal-btn green"></span>
+              </div>
+              <div class="terminal-title">CONSOLA SERIAL DE FLASHEO - RADIOBOOST</div>
+              <div style="width: 40px;"></div>
+            </div>
+            <div class="terminal-content" id="terminal-log">Esperando conexión de hardware por puerto USB serie...</div>
+          </div>
+        </div>
+
+        <!-- Interfaz para Placas DFU (nRF52840 / UF2) -->
+        <div id="panel-dfu-flasher" style="display: none;" class="guide-container">
+          <div class="action-header">
+            <div>
+              <h3 style="font-size: 1.3rem; margin-bottom: 0.25rem;" id="dfu-device-title">Seeed Wio Tracker L1</h3>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">Instalación mediante almacenamiento masivo (UF2 DFU)</p>
+            </div>
+          </div>
+
+          <!-- Guía Interactiva Pasos -->
+          <div style="margin-bottom: 2rem;">
+            <div class="guide-step">
+              <div class="guide-step-num">1</div>
+              <div class="guide-step-body">
+                <div class="guide-step-title">Descarga el firmware RadioBoost compatible</div>
+                <div class="guide-step-desc">Obtén el binario de súper sensibilidad pre-compilado para tu dispositivo.</div>
+                <a href="#" class="btn btn-primary" id="btn-download-uf2" style="margin-top: 1rem;">
+                  💾 Descargar Firmware (.uf2)
+                </a>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="guide-step-num">2</div>
+              <div class="guide-step-body">
+                <div class="guide-step-title">Activa el modo bootloader en tu dispositivo</div>
+                <div class="guide-step-desc">Conecta tu placa al puerto USB de tu computadora y presiona **dos veces seguidas** el botón físico **RESET**.</div>
+                <span class="guide-badge">💡 La pantalla se apagará y se montará un disco USB externo en tu computadora.</span>
+              </div>
+            </div>
+
+            <div class="guide-step">
+              <div class="guide-step-num">3</div>
+              <div class="guide-step-body">
+                <div class="guide-step-title">Arrastra y suelta el archivo en la unidad USB</div>
+                <div class="guide-step-desc">Copia el archivo `.uf2` descargado en el paso 1 directo dentro de la unidad de disco montada (por ejemplo, llamada **`TRACKER L1`** o **`NICENANO`**).</div>
+                <span class="guide-badge">🚀 El dispositivo parpadeará, se reiniciará automáticamente y ¡ya estará corriendo a máxima sensibilidad!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aviso de Responsabilidad Persistente -->
+        <div class="disclaimer-box" id="flasher-disclaimer" style="display: none;">
+          <span class="disclaimer-icon">⚠️</span>
+          <div>
+            <strong>Aviso de Responsabilidad:</strong> El flasheo de este firmware modificado se realiza bajo tu propia y absoluta responsabilidad. Aunque esta versión ha sido testeada extensamente, no nos hacemos responsables de posibles bloqueos (bricks), mal funcionamiento del hardware o la pérdida de la garantía de tus dispositivos.
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de Página -->
+  <footer>
+    <p>Proyecto Comunitario RadioBoost Meshtastic Edition. Desarrollado por entusiastas de la radio.</p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.7;">
+      Basado en el firmware oficial de <a href="https://meshtastic.org" target="_blank" rel="noopener">Meshtastic</a>. Web Serial powered by esptool-js.
+    </p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="flasher.js"></script>
+</body>
+</html>
